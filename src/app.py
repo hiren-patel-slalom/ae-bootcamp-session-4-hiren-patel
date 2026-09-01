@@ -101,6 +101,15 @@ capabilities = {
         "industry_verticals": ["Technology", "Financial Services", "Healthcare"],
         "capacity": 20,
         "consultants": ["charlotte.young@slalom.com", "henry.king@slalom.com"]
+    },
+    "Slalom Build": {
+        "description": "Product strategy, user experience design, and agile digital product delivery",
+        "practice_area": "Technology",
+        "skill_levels": ["Emerging", "Proficient", "Advanced", "Expert"],
+        "certifications": ["Certified Scrum Product Owner", "Certified ScrumMaster", "ICAgile Certified"],
+        "industry_verticals": ["Consumer Products", "Financial Services", "Healthcare"],
+        "capacity": 30,
+        "consultants": []
     }
 }
 
