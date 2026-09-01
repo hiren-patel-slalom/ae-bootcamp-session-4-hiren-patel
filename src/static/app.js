@@ -4,6 +4,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const registerForm = document.getElementById("register-form");
   const messageDiv = document.getElementById("message");
 
+  const escapeHtml = (value) => {
+    const escapes = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    return String(value).replace(/[&<>"']/g, (ch) => escapes[ch]);
+  };
+
   // Function to fetch capabilities from API
   async function fetchCapabilities() {
     try {
