@@ -4,6 +4,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const registerForm = document.getElementById("register-form");
   const messageDiv = document.getElementById("message");
 
+  // Escape HTML-sensitive characters to prevent XSS when interpolating
+  // dynamic values (e.g. consultant emails) into innerHTML/template strings.
+  const escapeHtml = (value) => {
+    const escapes = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    return String(value).replace(/[&<>"']/g, (ch) => escapes[ch]);
+  };
+
   // Function to fetch capabilities from API
   async function fetchCapabilities() {
     try {
@@ -30,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ${details.consultants
                   .map(
                     (email) =>
-                      `<li><span class="consultant-email">${email}</span><button class="delete-btn" data-capability="${name}" data-email="${email}">❌</button></li>`
+                      `<li><span class="consultant-email">${escapeHtml(email)}</span><button class="delete-btn" data-capability="${escapeHtml(name)}" data-email="${escapeHtml(email)}">❌</button></li>`
                   )
                   .join("")}
               </ul>
@@ -38,12 +45,12 @@ document.addEventListener("DOMContentLoaded", () => {
             : `<p><em>No consultants registered yet</em></p>`;
 
         capabilityCard.innerHTML = `
-          <h4>${name}</h4>
-          <p>${details.description}</p>
-          <p><strong>Practice Area:</strong> ${details.practice_area}</p>
-          <p><strong>Industry Verticals:</strong> ${details.industry_verticals ? details.industry_verticals.join(', ') : 'Not specified'}</p>
-          <p><strong>Capacity:</strong> ${availableCapacity} hours/week available</p>
-          <p><strong>Current Team:</strong> ${currentConsultants} consultants</p>
+          <h4>${escapeHtml(name)}</h4>
+          <p>${escapeHtml(details.description)}</p>
+          <p><strong>Practice Area:</strong> ${escapeHtml(details.practice_area)}</p>
+          <p><strong>Industry Verticals:</strong> ${details.industry_verticals ? escapeHtml(details.industry_verticals.join(', ')) : 'Not specified'}</p>
+          <p><strong>Capacity:</strong> ${escapeHtml(availableCapacity)} hours/week available</p>
+          <p><strong>Current Team:</strong> ${escapeHtml(currentConsultants)} consultants</p>
           <div class="consultants-container">
             ${consultantsHTML}
           </div>
