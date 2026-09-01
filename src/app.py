@@ -120,8 +120,18 @@ def root():
 
 
 @app.get("/capabilities")
-def get_capabilities():
-    return capabilities
+def get_capabilities(skill_level: str | None = None):
+    if skill_level is None:
+        return capabilities
+
+    requested_levels = {
+        level.strip().casefold() for level in skill_level.split(",") if level.strip()
+    }
+    return {
+        name: capability
+        for name, capability in capabilities.items()
+        if requested_levels.intersection(level.casefold() for level in capability["skill_levels"])
+    }
 
 
 @app.post("/capabilities/{capability_name}/register")
